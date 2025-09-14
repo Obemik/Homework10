@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашнє завдання</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+        }
+        
+        h2 {
+            color: #333;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            width: 300px;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        
+        li {
+            background-color: #f0f0f0;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .hover-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            object-fit: cover;
+        }
+        
+        .hover-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .counter-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .form-container {
+            background-color: #f8f8f8;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .error-message {
+            color: #d32f2f;
+            font-weight: bold;
+            margin: 10px 0;
+            display: none;
+        }
+        
+        .success-background {
+            background-color: #c8e6c9 !important;
+            transition: background-color 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!--  1:  -->
+        <div class="section">
+            <h2>1. Зміна кольору фону</h2>
+            <button id="colorBtn">Змінити колір</button>
+            <p>Натисніть кнопку, щоб змінити колір фону сторінки на випадковий.</p>
+        </div>
+        
+        <!-- 1:  -->
+        <div class="section">
+            <h2>2. Додавання тексту до списку</h2>
+            <input type="text" id="textInput" placeholder="Введіть текст і натисніть Enter">
+            <ul id="textList"></ul>
+        </div>
+        
+        <!--  1:  -->
+        <div class="section">
+            <h2>3. Зображення з ефектом при наведенні</h2>
+            <div class="image-container">
+                <img src="./sun.png" 
+                     alt="Перше зображення" 
+                     class="hover-image" 
+                     id="hoverImage">
+                <p>Наведіть курсор на зображення, щоб побачити ефект</p>
+            </div>
+        </div>
+        
+        <!--  2:  -->
+        <div class="section">
+            <h2>4. Лічильник кліків</h2>
+            <button id="clickBtn">Клікни мене!</button>
+            <div id="clickCounter" class="counter-display">Кількість кліків: 0</div>
+        </div>
+        
+        <!--  3:  -->
+        <div class="section">
+            <h2>5. Форма з перевіркою</h2>
+            <div class="form-container">
+                <form id="validationForm">
+                    <input type="text" id="formInput" placeholder="Введіть будь-який текст" required>
+                    <button type="submit">Перевірити</button>
+                    <div id="errorMessage" class="error-message">Поле має бути заповнене!</div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        //  1: 
+        const colorBtn = document.getElementById('colorBtn');
+        colorBtn.addEventListener('click', function() {
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            document.body.style.backgroundColor = randomColor;
+        });
+
+        //  1: 
+        const textInput = document.getElementById('textInput');
+        const textList = document.getElementById('textList');
+        
+        textInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && textInput.value.trim() !== '') {
+                const li = document.createElement('li');
+                li.textContent = textInput.value;
+                textList.appendChild(li);
+                textInput.value = '';
+            }
+        });
+
+        // 1: 
+        const hoverImage = document.getElementById('hoverImage');
+        const originalSrc = './sun.png';
+        const hoverSrc = './moon.png';
+
+        hoverImage.addEventListener('mouseenter', function() {
+            hoverImage.src = hoverSrc;
+        });
+
+        hoverImage.addEventListener('mouseleave', function() {
+            hoverImage.src = originalSrc;
+        });
+
+        //  2:
+        const clickBtn = document.getElementById('clickBtn');
+        const clickCounter = document.getElementById('clickCounter');
+        let clickCount = 0;
+
+        clickBtn.addEventListener('click', function() {
+            clickCount++;
+            clickCounter.textContent = `Кількість кліків: ${clickCount}`;
+        });
+
+        // 3:
+        const validationForm = document.getElementById('validationForm');
+        const formInput = document.getElementById('formInput');
+        const errorMessage = document.getElementById('errorMessage');
+
+        validationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (formInput.value.trim() === '') {
+                errorMessage.style.display = 'block';
+                formInput.style.borderColor = '#d32f2f';
+            } else {
+                errorMessage.style.display = 'none';
+                formInput.style.borderColor = '#4CAF50';
+                document.body.classList.add('success-background');
+                
+                alert('Форма успішно заповнена! Фон змінено на зелений.');
+            }
+        });
+
+        formInput.addEventListener('input', function() {
+            if (formInput.value.trim() !== '') {
+                errorMessage.style.display = 'none';
+                formInput.style.borderColor = '#4CAF50';
+            }
+        });
+    </script>
+</body>
+</html>
